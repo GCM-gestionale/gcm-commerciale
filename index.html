@@ -27,6 +27,10 @@ h2{text-align:center;font-size:30px;color:var(--blu)}
 .tag{font-size:13px;color:#64748b}
 .status{display:inline-block;background:#f1f5f9;color:#475569;border-radius:8px;padding:10px 14px;font-weight:bold;font-size:14px}
 .note{background:#eaf2ff;border-radius:12px;padding:22px;margin-top:28px}
+.price{font-size:28px;font-weight:800;color:var(--blu);margin:5px 0}.price small{font-size:15px;color:#526174;font-weight:normal}
+.plan-features{padding-left:19px;margin:16px 0}.plan-features li{margin:8px 0}.featured{border:2px solid #2563eb}
+.comparison{width:100%;border-collapse:collapse;background:white;min-width:650px}.comparison th,.comparison td{padding:12px 14px;text-align:left;border-bottom:1px solid #e1e7ef}.comparison th{background:#142e4c;color:white}.comparison td:not(:first-child),.comparison th:not(:first-child){text-align:center}.table-scroll{overflow-x:auto;border-radius:12px;border:1px solid #dfe7ef}
+.secondary-link{display:inline-block;margin-top:12px;color:#214f91;text-decoration:underline}
 footer{background:var(--blu);color:white;text-align:center;padding:30px 20px}
 footer a{color:white}
 @media(max-width:600px){nav a{margin:0 12px 0 0}section{padding:40px 16px}}
@@ -47,7 +51,7 @@ footer a{color:white}
   <p>Una soluzione per organizzare clienti, cani, lezioni, abbonamenti, istruttori, eventi e attività del tuo centro cinofilo.</p>
   <a class="btn" href="#download">Scopri GCM</a>
   <p>DEMO gratuita di 7 giorni con tutte le funzionalità.</p>
-  <p><strong>GCM V68 — versione collaudata</strong> · Installer pubblico in preparazione</p>
+  <p><strong>GCM V68 — versione collaudata e scaricabile per Windows 64 bit</strong></p>
 </div>
 
 <section id="funzioni">
@@ -64,34 +68,78 @@ footer a{color:white}
 </section>
 
 <section id="licenze">
-  <h2>Scegli il piano GCM</h2>
-  <p class="intro">Tre piani con funzionalità differenti. Puoi iniziare con la prova gratuita e attivare successivamente la licenza.</p>
+  <h2>Licenze GCM: BASE, PROFESSIONAL e BUSINESS</h2>
+  <p class="intro">Scegli il piano adatto al tuo centro cinofilo. App Clienti inclusa in tutti i piani; ogni livello superiore include le funzionalità del precedente.</p>
   <div class="cards">
-    <div class="card">
+    <article class="card">
       <h3>BASE</h3>
-      <p>Le funzioni fondamentali per la gestione quotidiana del centro cinofilo.</p>
-      <strong>Funzionalità essenziali</strong>
-    </div>
-    <div class="card">
+      <p class="price">€ 19 <small>/ mese</small></p><p><strong>€ 190 / anno</strong></p>
+      <p>Per organizzare le attività fondamentali del centro.</p>
+      <ul class="plan-features">
+        <li>Dashboard e agenda: calendario, lezioni e appuntamenti</li>
+        <li>Anagrafiche clienti, cani e tessere</li>
+        <li>Corsi e gruppi di lavoro</li>
+        <li>Abbonamenti e scadenze</li>
+        <li>Configurazione del centro</li>
+        <li>App Clienti per profilo e servizi disponibili</li>
+      </ul>
+    </article>
+    <article class="card">
       <h3>PROFESSIONAL</h3>
-      <p>Include BASE e strumenti aggiuntivi per prenotazioni, eventi, istruttori e organizzazione.</p>
-      <strong>Gestione avanzata</strong>
-    </div>
-    <div class="card">
+      <p class="price">€ 39 <small>/ mese</small></p><p><strong>€ 390 / anno</strong></p>
+      <p>Tutto BASE, più strumenti per l'organizzazione avanzata.</p>
+      <ul class="plan-features">
+        <li>Tutte le funzioni BASE e App Clienti</li>
+        <li>Prenotazioni lezioni, campo e registro presenze secondo l'abilitazione del centro</li>
+        <li>Eventi e stage</li>
+        <li>Gestione istruttori e disponibilità</li>
+        <li>Documenti, consensi e comunicazioni</li>
+        <li>Listini, pagamenti e dati societari</li>
+      </ul>
+    </article>
+    <article class="card featured">
       <h3>BUSINESS</h3>
-      <p>La soluzione completa, con finanze, report, strumenti istruttori e funzioni agility.</p>
-      <strong>Accesso completo</strong>
-    </div>
+      <p class="price">€ 69 <small>/ mese</small></p><p><strong>€ 690 / anno</strong></p>
+      <p>Tutto PROFESSIONAL, più amministrazione e strumenti specialistici.</p>
+      <ul class="plan-features">
+        <li>Tutte le funzioni PROFESSIONAL e App Clienti</li>
+        <li>Finanze, incassi, spese e IVA</li>
+        <li>Acquisizione fatture dal cellulare</li>
+        <li>Compensi istruttori, report e KPI</li>
+        <li>App Istruttori con accessi autorizzati e strumenti QR</li>
+        <li>AGILITY-PARCOURS per progettazione e stampa percorsi</li>
+      </ul>
+    </article>
+  </div>
+  <h2>Confronto delle funzionalità</h2>
+  <div class="table-scroll">
+    <table class="comparison">
+      <thead><tr><th>Modulo / Funzione</th><th>BASE</th><th>PROFESSIONAL</th><th>BUSINESS</th></tr></thead>
+      <tbody>
+        <tr><td>Dashboard, agenda, clienti e cani</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td>Corsi, abbonamenti e impostazioni</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td>App Clienti</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td>Prenotazioni e presenze</td><td>—</td><td>✓</td><td>✓</td></tr>
+        <tr><td>Eventi, stage e istruttori</td><td>—</td><td>✓</td><td>✓</td></tr>
+        <tr><td>Comunicazioni, documenti e listino</td><td>—</td><td>✓</td><td>✓</td></tr>
+        <tr><td>Finanze, incassi, spese e IVA</td><td>—</td><td>—</td><td>✓</td></tr>
+        <tr><td>Acquisizione fatture da cellulare</td><td>—</td><td>—</td><td>✓</td></tr>
+        <tr><td>Compensi istruttori, report e KPI</td><td>—</td><td>—</td><td>✓</td></tr>
+        <tr><td>App Istruttori e QR</td><td>—</td><td>—</td><td>✓</td></tr>
+        <tr><td>AGILITY-PARCOURS</td><td>—</td><td>—</td><td>✓</td></tr>
+      </tbody>
+    </table>
   </div>
   <div class="note">
-    <b>Licenze GCM3</b>
-    <p>La licenza è associata all'ID Centro. Il passaggio dalla DEMO alla versione acquistata mantiene i dati inseriti. Le funzioni disponibili dipendono dal piano attivato.</p>
+    <b>Prova gratuita di 7 giorni e licenza associata al centro</b>
+    <p>La licenza è associata all'ID Centro. Al termine della DEMO puoi scegliere il piano e attivare la licenza senza perdere i dati inseriti. Le funzionalità disponibili dipendono dal piano attivo e dalle abilitazioni del centro.</p>
+    <p class="tag">Tariffe della proposta commerciale GCM: confermare condizioni contrattuali e disponibilità dei singoli servizi al momento dell'attivazione.</p>
   </div>
 </section>
 
 <section id="download">
   <h2>Scarica GCM Commerciale</h2>
-  <p class="intro"><strong>GCM V68 è stata collaudata.</strong> L’installer V68 non risulta ancora presente tra le release pubbliche: fino alla pubblicazione del pacchetto verificato, il download disponibile rimane la versione Windows <strong>224.1.32</strong>.</p>
+  <p class="intro"><strong>GCM V68 — Windows 64 bit, versione 224.1.33.</strong> Installer pubblicato su GitHub e verificato rispetto al manifest di compilazione. È disponibile anche la versione precedente 224.1.32.</p>
   <div class="cards">
     <div class="card">
       <h3>Windows — versione precedente</h3>
@@ -99,11 +147,13 @@ footer a{color:white}
       <p class="tag">Installer .exe per Windows 64 bit</p>
       <a class="btn" href="https://github.com/GCM-gestionale/gcm-commerciale/releases/download/v224.1.32/GCM_Setup_Windows_x64_224.1.32.exe" rel="noopener noreferrer">SCARICA VERSIONE 224.1.32</a>
     </div>
-    <div class="card">
-      <h3>GCM V68 — versione collaudata</h3>
-      <p>GCM V68, identificata nel piano di rilascio come <strong>224.1.33</strong>. Il collaudo della versione è stato confermato. L’integrità dell’installer Windows è stata verificata rispetto al manifest di compilazione (SHA-256 corrispondente); il download sarà attivo dopo il caricamento del file nella release pubblica.</p>
-      <span class="status">Versione collaudata · installer verificato · pubblicazione download in attesa</span>
-      <p class="tag">Il pulsante di download sarà attivato quando sarà disponibile un file EXE V68 verificato, senza collegamenti fittizi.</p>
+    <div class="card featured">
+      <h3>GCM V68 — ultima versione Windows</h3>
+      <p><strong>Versione 224.1.33</strong> · Windows 64 bit · Installer EXE (circa 92,4 MB).</p>
+      <p>Versione collaudata. Il file pubblicato su GitHub corrisponde al manifest di compilazione verificato tramite SHA-256.</p>
+      <a class="btn" href="https://github.com/GCM-gestionale/gcm-commerciale/releases/download/v224.1.33/GCM_Setup_Windows_x64_224.1.33.exe" rel="noopener noreferrer">SCARICA GCM V68 PER WINDOWS</a>
+      <p class="tag">SHA-256: <code style="overflow-wrap:anywhere">05e181c5c67cfcec3d224767456fbf4f1b938286f2fd9c4331a4f02352cbfc48</code></p>
+      <a class="secondary-link" href="https://github.com/GCM-gestionale/gcm-commerciale/releases/tag/v224.1.33" rel="noopener noreferrer">Dettagli della release ufficiale</a>
     </div>
     <div class="card">
       <h3>Mac Apple Silicon</h3>
@@ -125,7 +175,7 @@ footer a{color:white}
 <footer>
   <strong>GCM Commerciale</strong>
   <p>Gestionale Cinofilia Multifunzione</p>
-  <small>Versione Windows scaricabile: 224.1.32 · GCM V68 collaudata, installer in preparazione</small>
+  <small>Ultima versione Windows: GCM V68 (224.1.33) · Versione precedente 224.1.32 disponibile</small>
 </footer>
 </body>
 </html>
