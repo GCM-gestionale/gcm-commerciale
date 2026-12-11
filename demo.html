@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>DEMO interattiva GCM | Gestionale Cinofilia Multifunzione</title>
+<meta name="description" content="Prova le funzioni GCM con dati dimostrativi: dashboard, clienti e cani, agenda, prenotazioni campo, corsi, eventi e finanze.">
+<style>
+:root{--navy:#132e4b;--blue:#2563eb;--bg:#f4f7fb;--line:#e1e9f2;--ink:#1d2939;--muted:#607089}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--bg);line-height:1.55}
+header{background:var(--navy);color:#fff;padding:18px max(20px,calc((100vw - 1200px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:white;text-decoration:none}.brand{font-size:20px;font-weight:800}.back{font-size:14px;text-decoration:underline}
+main{max-width:1220px;margin:auto;padding:28px 16px 70px}
+h1{font-size:clamp(25px,4vw,36px);color:var(--navy);margin:0 0 6px}h2{font-size:23px;margin:0 0 14px;color:var(--navy)}h3{margin:0 0 8px;color:var(--navy)}p{margin:7px 0 15px}
+.notice{padding:14px 18px;background:#e8f1ff;border:1px solid #c9defe;border-radius:12px;margin:18px 0 24px}
+.pill{display:inline-block;background:#ecfdf3;color:#027a48;border-radius:100px;padding:4px 11px;font-size:12px;font-weight:700}
+.app{display:grid;grid-template-columns:235px minmax(0,1fr);background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 35px #0f274015;overflow:hidden;min-height:520px}
+aside{background:#173653;padding:22px 12px;color:#fff}.aside-title{font-weight:800;padding:0 12px 16px;font-size:16px}
+.menu{display:block;width:100%;margin:3px 0;padding:12px 14px;border:0;border-radius:9px;color:#e8f0fc;background:transparent;text-align:left;font-size:14px;cursor:pointer}
+.menu:hover,.menu[aria-selected="true"]{background:#2b6095;color:#fff}.panel{padding:26px;min-width:0}
+.sub{color:var(--muted);font-size:14px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:20px 0}
+.stat,.tile{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}.stat b{display:block;font-size:28px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile{background:#fbfdff}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}th{background:#f4f7fb;color:#334a65}.scroll{overflow-x:auto}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:16px 0}label{font-weight:600;display:grid;gap:4px;font-size:13px;color:#34475c}
+input,select{border:1px solid #bdcbe0;border-radius:8px;padding:10px;font-size:14px;min-width:0;max-width:100%;background:#fff}
+button.action{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+button.action.secondary{background:#edf3ff;color:#204a88;border:1px solid #bfd4f5}button.action:disabled{opacity:.55;cursor:not-allowed}
+.help{font-size:13px;color:var(--muted)}.good{color:#027a48;font-weight:600}.error{color:#b42318;font-weight:600}
+#feedback{min-height:22px;margin-top:8px;font-size:14px}footer{margin-top:24px;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:750px){.app{grid-template-columns:1fr}aside{padding:10px}.aside-title{display:none}.nav-buttons{display:flex;overflow-x:auto;gap:4px}.menu{white-space:nowrap;width:auto;padding:10px}.panel{padding:18px}.stats,.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a href="./" class="brand">GCM · Gestionale Cinofilia Multifunzione</a><a href="./#download" class="back">← Torna al sito e scarica GCM</a></header>
+<main>
+<h1>Prova le funzioni di GCM</h1>
+<p>Esplora una simulazione guidata delle funzioni del gestionale, senza installare nulla.</p>
+<div class="notice"><strong>DEMO WEB DIMOSTRATIVA, NON IL GESTIONALE REALE.</strong> I nomi, gli orari, gli importi e le operazioni qui presenti sono inventati. Le modifiche restano soltanto nella memoria temporanea di questa pagina: non vengono salvate, inviate a Firebase né collegate a clienti reali. Ricaricando la pagina si riparte dai dati iniziali.</div>
+<div class="app">
+<aside><div class="aside-title">GCM · Anteprima funzioni</div><div class="nav-buttons" role="tablist" aria-label="Funzioni GCM">
+<button class="menu" data-tab="dashboard" role="tab" aria-selected="true">▣ Dashboard</button>
+<button class="menu" data-tab="clienti" role="tab" aria-selected="false">♙ Clienti e cani</button>
+<button class="menu" data-tab="agenda" role="tab" aria-selected="false">▦ Agenda</button>
+<button class="menu" data-tab="campo" role="tab" aria-selected="false">◫ Prenota campo</button>
+<button class="menu" data-tab="corsi" role="tab" aria-selected="false">☷ Corsi e abbonamenti</button>
+<button class="menu" data-tab="eventi" role="tab" aria-selected="false">★ Eventi e stage</button>
+<button class="menu" data-tab="finanze" role="tab" aria-selected="false">€ Finanze (BUSINESS)</button>
+<button class="menu" data-tab="app" role="tab" aria-selected="false">▤ App e Agility</button>
+</div></aside>
+<div class="panel"><div id="view" aria-live="polite"></div><div id="feedback" role="status"></div></div>
+</div>
+<footer>GCM – Anteprima dimostrativa autonoma · Nessun accesso a dati reali · <a href="./#licenze">Confronta i pacchetti</a></footer>
+</main>
+<script>
+"use strict";
+const customers=[{name:"Giulia Rossi",dog:"Luna",course:"Educazione base"},{name:"Marco Bianchi",dog:"Rocky",course:"Agility"},{name:"Sara Conti",dog:"Milo",course:"Puppy class"}];
+const appointments=[{time:"09:00",event:"Educazione base",subject:"Giulia / Luna",done:false},{time:"11:00",event:"Lezione individuale",subject:"Marco / Rocky",done:false},{time:"15:30",event:"Puppy class",subject:"Sara / Milo",done:false}];
+const bookings=[{time:"10:00",field:"Campo A",who:"Giulia / Luna"}];
+const events=[{name:"Stage di Agility",when:"Sabato",seats:12,booked:6},{name:"Incontro cuccioli",when:"Domenica",seats:8,booked:4}];
+const transactions=[{label:"Lezione individuale",amount:35},{label:"Abbonamento corso",amount:120},{label:"Materiale didattico",amount:-30}];
+let current="dashboard";
+const el=document.getElementById("view"),feedback=document.getElementById("feedback");
+const esc=(x)=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function notice(text,error=false){feedback.textContent=text;feedback.className=error?"error":"good";}
+function header(title,desc){return '<h2>'+title+'</h2><p class="sub">'+desc+'</p>'}
+function render(){
+  document.querySelectorAll(".menu").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===current)));
+  feedback.textContent="";
+  if(current==="dashboard"){
+    const saldo=transactions.reduce((v,t)=>v+t.amount,0);
+    el.innerHTML=header("Cruscotto del centro","Riepilogo operativo: valori inventati per la dimostrazione.")+
+    '<div class="stats"><div class="stat">Clienti <b>'+customers.length+'</b></div><div class="stat">Lezioni in agenda <b>'+appointments.length+'</b></div><div class="stat">Saldo simulato <b>€ '+saldo+'</b></div></div>'+
+    '<div class="grid"><div class="tile"><h3>Prossime lezioni</h3>'+appointments.map(a=>'<p><b>'+esc(a.time)+'</b> · '+esc(a.event)+' · '+esc(a.subject)+'</p>').join('')+'</div><div class="tile"><h3>Funzioni principali</h3><p>Apri le voci a sinistra per cercare un cliente, simulare una prenotazione, segnare una presenza o registrare un incasso fittizio.</p><span class="pill">Solo dati di esempio</span></div></div>';
+  } else if(current==="clienti"){
+    el.innerHTML=header("Clienti e cani","Visualizza le anagrafiche dimostrative e prova una ricerca.")+
+    '<div class="controls"><label>Cerca cliente o cane<input id="search" placeholder="Es. Luna"></label><button class="action secondary" id="addCustomer">Aggiungi cliente di prova</button></div><div class="scroll"><table><thead><tr><th>Cliente</th><th>Cane</th><th>Attività</th></tr></thead><tbody id="customerRows"></tbody></table></div>';
+    const fill=()=>{const q=document.getElementById("search").value.toLocaleLowerCase("it");document.getElementById("customerRows").innerHTML=customers.filter(x=>(x.name+" "+x.dog+" "+x.course).toLocaleLowerCase("it").includes(q)).map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.dog)+'</td><td>'+esc(x.course)+'</td></tr>').join('')||'<tr><td colspan="3">Nessun risultato</td></tr>'};
+    document.getElementById("search").addEventListener("input",fill);fill();
+    document.getElementById("addCustomer").onclick=()=>{customers.push({name:"Cliente demo "+customers.length,dog:"Cane demo",course:"Valutazione iniziale"});fill();notice("Cliente dimostrativo aggiunto (non salvato).")};
+  } else if(current==="agenda"){
+    el.innerHTML=header("Agenda e lezioni","Consulta gli appuntamenti e segna una lezione come svolta.")+
+      '<div class="scroll"><table><thead><tr><th>Ora</th><th>Attività</th><th>Binomio</th><th>Stato</th></tr></thead><tbody>'+appointments.map((x,i)=>'<tr><td>'+esc(x.time)+'</td><td>'+esc(x.event)+'</td><td>'+esc(x.subject)+'</td><td><button class="action secondary" data-done="'+i+'">'+(x.done?'Svolta ✓':'Segna svolta')+'</button></td></tr>').join('')+'</tbody></table></div>';
+    el.querySelectorAll("[data-done]").forEach(b=>b.onclick=()=>{const x=appointments[Number(b.dataset.done)];x.done=!x.done;render();notice("Stato della lezione modificato solo nella demo.")});
+  } else if(current==="campo"){
+    el.innerHTML=header("Prenota campo","Scegli un campo e un orario. La simulazione impedisce la doppia prenotazione dello stesso campo e orario.")+
+      '<div class="controls"><label>Campo<select id="field"><option>Campo A</option><option>Campo B</option></select></label><label>Orario<select id="hour"><option>09:00</option><option>10:00</option><option>11:00</option><option>15:00</option><option>16:00</option></select></label><label>Binomio<select id="who">'+customers.map(c=>'<option>'+esc(c.name+' / '+c.dog)+'</option>').join('')+'</select></label><button class="action" id="book">Prenota nella DEMO</button></div>'+
+      '<h3>Prenotazioni dimostrative</h3><div class="scroll"><table><thead><tr><th>Campo</th><th>Ora</th><th>Binomio</th></tr></thead><tbody>'+bookings.map(b=>'<tr><td>'+esc(b.field)+'</td><td>'+esc(b.time)+'</td><td>'+esc(b.who)+'</td></tr>').join('')+'</tbody></table></div>';
+    document.getElementById("book").onclick=()=>{const field=document.getElementById("field").value,time=document.getElementById("hour").value,who=document.getElementById("who").value;if(bookings.some(b=>b.field===field&&b.time===time)){notice("Orario già occupato: prova un altro campo o orario.",true);return}bookings.push({field,time,who});render();notice("Prenotazione fittizia aggiunta, senza invii online.")};
+  } else if(current==="corsi"){
+    el.innerHTML=header("Corsi e abbonamenti","Esempio di gestione corsi, iscritti e lezioni residue.")+'<div class="grid">'+
+      '<div class="tile"><h3>Educazione base</h3><p>8 lezioni · 5 posti disponibili</p><p>Iscritta demo: Giulia / Luna</p><button class="action secondary" id="course">Simula iscrizione</button></div>'+
+      '<div class="tile"><h3>Abbonamento lezioni</h3><p>Pacchetto iniziale: 10 ingressi</p><p id="balance">Lezioni residue: '+(window.demoCredits??8)+'</p><button class="action secondary" id="credit">Simula utilizzo</button></div></div>';
+    document.getElementById("course").onclick=()=>notice("Iscrizione dimostrativa simulata. Nessun dato reale modificato.");
+    document.getElementById("credit").onclick=()=>{window.demoCredits=Math.max(0,(window.demoCredits??8)-1);document.getElementById("balance").textContent="Lezioni residue: "+window.demoCredits;notice("Un ingresso demo scalato.")};
+  } else if(current==="eventi"){
+    el.innerHTML=header("Eventi e stage","Simula l'iscrizione a un evento, con controllo dei posti disponibili.")+
+      '<div class="grid">'+events.map((x,i)=>'<div class="tile"><h3>'+esc(x.name)+'</h3><p>'+esc(x.when)+'</p><p>Partecipanti: '+x.booked+' / '+x.seats+'</p><button class="action secondary" data-event="'+i+'" '+(x.booked>=x.seats?'disabled':'')+'>Simula iscrizione</button></div>').join('')+'</div>';
+    el.querySelectorAll("[data-event]").forEach(b=>b.onclick=()=>{const v=events[Number(b.dataset.event)];if(v.booked<v.seats)v.booked++;render();notice("Iscrizione fittizia registrata.")});
+  } else if(current==="finanze"){
+    const sum=transactions.reduce((v,x)=>v+x.amount,0);
+    el.innerHTML=header("Finanze · piano BUSINESS","Registra entrate o spese simulate e osserva il totale.")+
+      '<div class="stats"><div class="stat">Saldo demo <b>€ '+sum.toFixed(2)+'</b></div></div>'+
+      '<div class="controls"><label>Descrizione<input id="description" maxlength="60" placeholder="Es. Incasso corso"></label><label>Importo in €<input id="amount" type="number" step="0.01" min="-99999" max="99999" placeholder="35.00"></label><button class="action" id="addTransaction">Registra movimento demo</button></div>'+
+      '<div class="scroll"><table><thead><tr><th>Movimento</th><th>Importo</th></tr></thead><tbody>'+transactions.map(t=>'<tr><td>'+esc(t.label)+'</td><td>€ '+t.amount.toFixed(2)+'</td></tr>').join('')+'</tbody></table></div>';
+    document.getElementById("addTransaction").onclick=()=>{const label=document.getElementById("description").value.trim(),value=Number(document.getElementById("amount").value);if(!label||!Number.isFinite(value)||!value||Math.abs(value)>99999){notice("Inserisci una descrizione e un importo valido (negativo per le spese).",true);return}transactions.push({label,amount:value});render();notice("Movimento dimostrativo inserito: nessuna registrazione contabile reale.")};
+  } else {
+    el.innerHTML=header("App, QR e Agility Parcours","Panoramica dei moduli collegati. In questa anteprima sono descrittivi e non connessi ad applicazioni reali.")+
+      '<div class="grid"><div class="tile"><h3>App Clienti</h3><p>Profilo cliente, servizi e prenotazioni nei centri abilitati.</p><span class="pill">BASE · PRO · BUSINESS</span></div>'+
+      '<div class="tile"><h3>App Istruttori e QR</h3><p>Attività e accessi dedicati agli istruttori autorizzati.</p><span class="pill">BUSINESS</span></div>'+
+      '<div class="tile"><h3>AGILITY-PARCOURS</h3><p>Progettazione percorsi, ostacoli, distanze e preparazione delle stampe.</p><span class="pill">BUSINESS</span></div>'+
+      '<div class="tile"><h3>Prova il programma completo</h3><p>Questa anteprima non riproduce il software originale. Per la prova con tutte le funzioni scarica la versione desktop disponibile sul sito.</p><a href="./#download">Vai ai download ufficiali →</a></div></div>';
+  }
+}
+document.querySelectorAll(".menu").forEach(b=>b.onclick=()=>{current=b.dataset.tab;render()});
+render();
+</script>
+</body></html>
